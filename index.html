@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Atlas | Sam & Kelly Jo</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link
+        href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css"
+        rel="stylesheet"
+    />
+    <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Adventure Atlas</h1>
+            <p>Sam & Kelly Jo's Journey Journal</p>
+        </div>
+        <div class="status">EXPLORATION MODE</div>
+    </header>
+
+    <main class="app-layout">
+        <aside class="sidebar">
+            <h2>Plan an Adventure</h2>
+
+            <label for="vehicle">Your vehicle</label>
+            <select id="vehicle">
+                <option value="equionox">2017 Chevrolet Equinox LT V6</option>
+                <option value="forester">2023 Subaru Forester</option>
+            </select>
+
+            <label for="tankCount">Fuel budget</label>
+            <select id="tankCount">
+                <option value="1">One tank</option>
+                <option value="2">Two tanks</option>
+                <option value="3">Three tanks</option>
+            </select>
+
+            <label for="tripType">Trip type</label>
+            <select id="tripType">
+                <option value="one-way">One way</option>
+                <option value="round-trip">Round trip</option>
+            </select>
+
+            <hr>
+
+            <h2>Discover Hidden Gems</h2>
+            <p class="muted">The interesting places are rarely the obvious ones.</p>
+
+            <div class="category-list">
+                <label><input type="checkbox" checked> Natural wonders</label>
+                <label><input type="checkbox" checked> Forgotten history</label>
+                <label><input type="checkbox" checked> Roadside oddities</label>
+                <label><input type="checkbox" checked> Hidden outdoors</label>
+                <label><input type="checkbox" checked> Small museums</label>
+                <label><input type="checkbox" checked> Wildlife & nature</label>
+            </div>
+
+            <button id="locateButton">Find Our Location</button>
+
+            <div class="fuel-summary">
+                <h3>Adventure Range</h3>
+                <p id="rangeOutput">Calculating fuel range...</p>
+                <small>Estimated range. Actual driving conditions will vary.</small>
+            </div>
+        </aside>
+
+        <section class="map-section">
+            <div id="map"></div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
