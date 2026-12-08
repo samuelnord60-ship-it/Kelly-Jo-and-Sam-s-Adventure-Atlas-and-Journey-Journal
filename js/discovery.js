@@ -32,22 +32,28 @@ const discoveryCategories = [
     }
 ];
 
-async function discoverPlaces() {
-    console.log("Adventure Atlas: searching Minnesota...");
 
-    const { minLat, maxLat, minLon, maxLon } = discoverySettings;
+async function discoverPlaces() {
+    console.log("Adventure Atlas: searching visible map area...");
+
+    const bounds = map.getBounds();
+
+    const south = bounds.getSouth();
+    const west = bounds.getWest();
+    const north = bounds.getNorth();
+    const east = bounds.getEast();
 
     const query = `
-        [out:json][timeout:40];
+        [out:json][timeout:25];
         (
-            node["historic"](${minLat},${minLon},${maxLat},${maxLon});
-            way["historic"](${minLat},${minLon},${maxLat},${maxLon});
-            node["tourism"="museum"](${minLat},${minLon},${maxLat},${maxLon});
-            way["tourism"="museum"](${minLat},${minLon},${maxLat},${maxLon});
-            node["natural"="waterfall"](${minLat},${minLon},${maxLat},${maxLon});
-            node["leisure"="park"](${minLat},${minLon},${maxLat},${maxLon});
-            way["leisure"="park"](${minLat},${minLon},${maxLat},${maxLon});
-            node["tourism"="attraction"](${minLat},${minLon},${maxLat},${maxLon});
+            node["historic"](${south},${west},${north},${east});
+            way["historic"](${south},${west},${north},${east});
+            node["tourism"="museum"](${south},${west},${north},${east});
+            way["tourism"="museum"](${south},${west},${north},${east});
+            node["natural"="waterfall"](${south},${west},${north},${east});
+            node["leisure"="park"](${south},${west},${north},${east});
+            way["leisure"="park"](${south},${west},${north},${east});
+            node["tourism"="attraction"](${south},${west},${north},${east});
         );
         out center tags;
     `;
@@ -89,9 +95,7 @@ async function discoverPlaces() {
         console.log(`Found ${places.length} potential discoveries.`);
 
         places.forEach(place => {
-            const marker = new maplibregl.Marker({
-                color: "#39865c"
-            })
+            new maplibregl.Marker({ color: "#39865c" })
                 .setLngLat([place.lon, place.lat])
                 .setPopup(
                     new maplibregl.Popup().setText(
@@ -108,6 +112,7 @@ async function discoverPlaces() {
         return [];
     }
 }
+
 
 function describePlace(tags) {
     return (
