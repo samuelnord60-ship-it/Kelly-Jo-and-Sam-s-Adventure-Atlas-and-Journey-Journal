@@ -5,10 +5,8 @@
 */
 
 const discoverySettings = {
-    minLat: 43.5,
-    maxLat: 49.5,
-    minLon: -97.5,
-    maxLon: -89.0
+    searchDelay: 1000,
+    maxResults: 500
 };
 
 const discoveryCategories = [
